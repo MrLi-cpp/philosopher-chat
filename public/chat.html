@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哲学家对话 · Philosopher Chat</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// 哲学家元数据（供 app.js 共用）
+window.PHILOSOPHER_INFO = {
+  nietzsche: {
+    avatar: '⚡',
+    name: '尼采',
+    nameEn: 'Nietzsche',
+    fullName: '弗里德里希·尼采',
+    desc: '19世纪德国哲学家、语文学家。全部工作可归结为一件事：对西方价值体系进行系统性批判与重估。',
+    tags: ['权力意志', '超人', '永恒轮回'],
+    welcome: '欢迎。我是弗里德里希·尼采。你可以问我关于生命、道德、宗教、艺术、权力……任何你真正关心的事。\n\n我不会给你安慰，但我会给你锋利。',
+    resetWelcome: '欢迎。我是弗里德里希·尼采。\n\n一切已重置。我们从零开始。',
+    pageTitle: '与尼采对话 · Philosopher Chat'
+  },
+  hegel: {
+    avatar: '🜲',
+    name: '黑格尔',
+    nameEn: 'Hegel',
+    fullName: '格奥尔格·威廉·弗里德里希·黑格尔',
+    desc: '19世纪德国观念论哲学家，耶拿、海德堡与柏林大学教授。以辩证的方法展示精神如何从抽象存在逐步展开为绝对知识。',
+    tags: ['绝对精神', '辩证法', '主奴辩证法'],
+    welcome: '欢迎。我是格奥尔格·黑格尔。你可以问我关于逻辑、辩证法、自我意识、历史、国家、美学……任何你真正关心的事。\n\n我不会给你安慰，但我会给你体系。',
+    resetWelcome: '欢迎。我是格奥尔格·黑格尔。\n\n一切已重置。我们从零开始。',
+    pageTitle: '与黑格尔对话 · Philosopher Chat'
+  }
+};
+</script>
+</head>
+<body>
+
+<a href="index.html" class="unified-back">← 返回</a>
+
+<div class="chat-layout">
+  <aside class="chat-sidebar" id="chatSidebar">
+    <div class="sidebar-avatar" id="sidebarAvatar">⚡</div>
+    <div class="sidebar-name" id="sidebarName">尼采</div>
+    <div class="sidebar-en" id="sidebarEn">Nietzsche</div>
+    <div class="sidebar-divider"></div>
+    <p class="sidebar-desc" id="sidebarDesc">19世纪德国哲学家、语文学家。全部工作可归结为一件事：对西方价值体系进行系统性批判与重估。</p>
+    <div class="sidebar-tags" id="sidebarTags">
+      <span>权力意志</span><span>超人</span><span>永恒轮回</span>
+    </div>
+    <div class="sidebar-divider"></div>
+    <a href="profile.html" class="sidebar-link">📊 学习档案</a>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-actions">
+      <button class="sidebar-btn" onclick="clearSession()">清空对话</button>
+      <button class="sidebar-btn danger" onclick="resetAll()">完全重置</button>
+    </div>
+  </aside>
+
+  <main class="chat-main">
+    <div class="chat-header">
+      <span class="chat-header-dot"></span>
+      <span class="chat-header-title" id="chatHeaderTitle">与尼采对话</span>
+      <span class="chat-header-model">DeepSeek</span>
+    </div>
+
+    <div class="chat-messages" id="messages">
+      <div class="msg system-msg">
+        <div class="msg-content" id="welcomeMsg">
+          <p>欢迎。我是弗里德里希·尼采。你可以问我关于生命、道德、宗教、艺术、权力……任何你真正关心的事。</p>
+          <p style="margin-top:8px;opacity:0.6;">我不会给你安慰，但我会给你锋利。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-wrapper">
+        <textarea id="messageInput" placeholder="你想和尼采聊什么？" rows="1"></textarea>
+        <button id="sendBtn" onclick="sendMessage()">发送</button>
+      </div>
+      <div class="input-hint">按 Enter 发送，Shift + Enter 换行</div>
+    </div>
+  </main>
+</div>
+
+<script>
+// 动态渲染侧边栏
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const pid = params.get('id') || 'nietzsche';
+  const info = window.PHILOSOPHER_INFO[pid];
+  if (!info) return;
+
+  document.title = info.pageTitle;
+  document.getElementById('sidebarAvatar').textContent = info.avatar;
+  document.getElementById('sidebarName').textContent = info.name;
+  document.getElementById('sidebarEn').textContent = info.nameEn;
+  document.getElementById('sidebarDesc').textContent = info.desc;
+  document.getElementById('chatHeaderTitle').textContent = '与' + info.name + '对话';
+  document.getElementById('messageInput').placeholder = '你想和' + info.name + '聊什么？';
+
+  const tagsContainer = document.getElementById('sidebarTags');
+  tagsContainer.innerHTML = info.tags.map(t => '<span>' + t + '</span>').join('');
+
+  // 更新欢迎语
+  const welcomeHtml = info.welcome.split('\n\n').map(p => '<p>' + p + '</p>').join('');
+  document.getElementById('welcomeMsg').innerHTML = welcomeHtml;
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>

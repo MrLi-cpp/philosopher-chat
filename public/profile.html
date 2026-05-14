@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习档案 · Philosopher Chat</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="chat.html?id=nietzsche" class="unified-back">← 返回对话</a>
+
+<div class="profile-layout">
+  <main class="profile-main">
+    <h1 class="profile-title">📊 学习档案</h1>
+    <p class="profile-subtitle">与尼采对话中积累的知识状态与思维倾向</p>
+
+    <section class="section" style="margin-top:0;border-top:none;padding-top:0;">
+      <h2 class="section-title"><span class="num">1</span>概念掌握度</h2>
+      <p class="section-desc">尼采核心概念的学习进度</p>
+      <div class="concept-grid" id="conceptGrid">
+        <div class="concept-card" style="opacity:0.5;">
+          <div class="concept-card-name">尚无记录</div>
+          <div class="concept-card-level">开始对话后自动追踪</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">2</span>对话摘要</h2>
+      <p class="section-desc">每轮对话的核心议题与触及的概念</p>
+      <div class="summary-list" id="summaryList">
+        <div class="summary-item" style="opacity:0.5;">
+          <div class="summary-item-text">开始对话后，系统自动生成摘要……</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span class="num">3</span>用户画像</h2>
+      <p class="section-desc">系统识别的思维倾向与偏好</p>
+      <div class="card" id="userPrefs">
+        <div class="card-body">
+          <p>思维倾向：<span style="color:var(--text-muted);">未识别</span></p>
+          <p>偏好例证：<span style="color:var(--text-muted);">未识别</span>></p>
+          <p>关注的学者：<span style="color:var(--text-muted);">无</span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+async function loadProfile() {
+  try {
+    const res = await fetch('/api/profile');
+    const data = await res.json();
+    renderConcepts(data.conceptMastery || {});
+    renderSummaries(data.sessionSummaries || []);
+    renderPrefs(data.userPreferences || {});
+  } catch (err) {
+    console.error('加载档案失败:', err);
+  }
+}
+
+function renderConcepts(concepts) {
+  const grid = document.getElementById('conceptGrid');
+  const entries = Object.entries(concepts);
+  if (entries.length === 0) return;
+
+  const levelLabels = { mastered: '已掌握', familiar: '了解中', novice: '初学' };
+  const levelClass = { mastered: 'mastered', familiar: 'familiar', novice: '' };
+
+  grid.innerHTML = entries.map(([name, info]) => `
+    <div class="concept-card">
+      <div class="concept-card-name">${name}</div>
+      <div class="concept-card-level ${levelClass[info.level] || ''}">${levelLabels[info.level] || info.level}</div>
+      <div class="concept-card-date">${info.depth || ''} · 最后讨论 ${info.lastDiscussed || '未知'}</div>
+    </div>
+  `).join('');
+}
+
+function renderSummaries(summaries) {
+  const list = document.getElementById('summaryList');
+  if (summaries.length === 0) return;
+
+  list.innerHTML = summaries.slice().reverse().map(s => `
+    <div class="summary-item">
+      <div class="summary-item-date">${new Date(s.timestamp).toLocaleDateString('zh-CN')} · ${s.sessionId}</div>
+      <div class="summary-item-text">${s.summary}</div>
+      ${s.keyConcepts ? `<div class="summary-item-tags">${s.keyConcepts.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderPrefs(prefs) {
+  const container = document.getElementById('userPrefs');
+  container.innerHTML = `
+    <div class="card-body">
+      <p>思维倾向：${prefs.stance ? `<span style="color:var(--accent-gold);">${prefs.stance}</span>` : '<span style="color:var(--text-muted);">未识别</span>'}</p>
+      <p>偏好例证：${prefs.preferredExamples?.length ? prefs.preferredExamples.map(e => `<span style="color:var(--accent-gold);">${e}</span>`).join('、') : '<span style="color:var(--text-muted);">未识别</span>'}</p>
+      <p>关注的学者：${prefs.engagedScholars?.length ? prefs.engagedScholars.map(s => `<span style="color:var(--accent-gold);">${s}</span>`).join('、') : '<span style="color:var(--text-muted);">无</span>'}</p>
+    </div>
+  `;
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

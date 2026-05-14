@@ -1,0 +1,44 @@
+{
+  "userId": "default",
+  "conceptMastery": {
+    "辩证法": {
+      "level": "familiar",
+      "depth": "intermediate",
+      "lastDiscussed": "2026-05-14",
+      "related": []
+    },
+    "主奴关系": {
+      "level": "novice",
+      "depth": "basic",
+      "lastDiscussed": "2026-05-14",
+      "related": []
+    }
+  },
+  "userPreferences": {
+    "preferredExamples": [
+      "哲学文本"
+    ],
+    "dislikedStyles": [],
+    "engagedScholars": [
+      "黑格尔"
+    ],
+    "stance": "简化批判"
+  },
+  "sessionSummaries": [
+    {
+      "sessionId": "sess_1778778163517",
+      "summary": "尼采纠正用户对辩证法的简化理解，强调其作为概念自我运动的内在否定性，并以主奴关系为例说明。",
+      "timestamp": "2026-05-14T17:02:43.517Z",
+      "keyConcepts": [
+        "概念自身的自我运动",
+        "内在的否定性",
+        "扬弃",
+        "具体统一",
+        "自在",
+        "自为",
+        "辩证法",
+        "主奴关系"
+      ]
+    }
+  ]
+}
